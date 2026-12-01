@@ -131,7 +131,7 @@ export function resultHtml(result: { state: string; order?: ShownOrder }): strin
     return `<h1 class="section-label">Payment confirmed</h1>
       <p>Stripe has confirmed this payment. Your order number is ${t(result.order.number)}.</p>
       ${customerOrderHtml(result.order)}
-      <p><a class="button" href="./">Back to the shop</a></p>`;
+      <p><a class="button" href="shop.html">Back to the shop</a></p>`;
   }
   const copy: Record<string, { title: string; body: string }> = {
     processing: {
@@ -167,5 +167,5 @@ export function resultHtml(result: { state: string; order?: ShownOrder }): strin
   return `<h1 class="section-label">${state.title}</h1>
     <p>${state.body}</p>
     <p><a class="button" href="checkout.html">Return to checkout</a></p>
-    <p><a href="./">Back to the shop</a></p>`;
+    <p><a href="shop.html">Back to the shop</a></p>`;
 }

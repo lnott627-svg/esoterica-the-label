@@ -97,7 +97,7 @@ async function render(): Promise<void> {
   if (!lines.length) {
     root.innerHTML = `<h1 class="section-label">Checkout</h1>
       <p>Your cart is empty.</p>
-      <p><a class="button" href="./#shop">Back to the shop</a></p>`;
+      <p><a class="button" href="shop.html#shop">Back to the shop</a></p>`;
     return;
   }
   const response = await fetch('/api/quote', {
