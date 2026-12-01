@@ -191,8 +191,8 @@ export const site = {
    * Until both are filled in, the form explains that sign-up isn't open yet and saves nothing.
    */
   signup: {
-    klaviyoPublicKey: null as string | null,
-    klaviyoListId: null as string | null,
+    klaviyoPublicKey: 'WpGQPL' as string | null,
+    klaviyoListId: 'RZSwhv' as string | null,
     /** Shown in Klaviyo as where each person signed up. */
     source: 'esoterica website sign-up page',
   },
