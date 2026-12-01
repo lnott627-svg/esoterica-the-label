@@ -66,7 +66,16 @@ form.addEventListener('submit', async (event) => {
   submit.disabled = true;
   submit.textContent = 'one moment…';
   try {
-    await subscribe({ email, phone, publicKey: klaviyoPublicKey, listId: klaviyoListId, source });
+    try {
+      await subscribe({ email, phone, publicKey: klaviyoPublicKey, listId: klaviyoListId, source });
+    } catch (error) {
+      // Klaviyo turns down the whole sign-up when it can't take SMS consent for
+      // a number (for example before SMS is set up for Australia). Never lose
+      // the email because of that: save the email on its own.
+      if (!phone) throw error;
+      console.warn('[esoterica] Klaviyo did not accept the mobile number, saving the email only', error);
+      await subscribe({ email, phone: null, publicKey: klaviyoPublicKey, listId: klaviyoListId, source });
+    }
     window.fbq?.('track', 'Lead');
     body.hidden = true;
     done.hidden = false;
