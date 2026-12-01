@@ -240,15 +240,8 @@ body {
   text-align: center;
 }
 
-.signup__done-title {
-  margin: -0.4em 0 0;
-  /* Aquiline Two sits its baseline below the line box and the y has a long
-     tail, so this much room keeps it clear of the line underneath. */
-  padding-bottom: 1em;
-  font-family: 'Aquiline Two', serif;
+.signup__done-message {
   font-weight: 400;
-  font-size: 56px;
-  line-height: 1.2;
   outline: none;
 }
 
