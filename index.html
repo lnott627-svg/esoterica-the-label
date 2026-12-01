@@ -3,53 +3,66 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>esoterica</title>
-    <meta name="description" content="esoterica — independent clothing label.">
+    <title>esoterica — be the first to know</title>
+    <meta name="description" content="esoterica, the label. Handmade pieces released in small drops. Leave your email and you'll hear first.">
+    <meta name="theme-color" content="#321933">
+    <meta property="og:title" content="esoterica the label">
+    <meta property="og:description" content="Be the first to know when we launch.">
+    <link rel="preload" href="/fonts/aquiline-two.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   </head>
-  <body class="page-home">
-    <a class="skip-link" href="#shop">Skip to shop</a>
+  <body class="signup-page">
+    <main class="signup">
+      <header class="signup__header">
+        <img class="signup__mark" src="/brand/esoterica-mark.svg" alt="" width="221" height="221">
+        <h1 class="signup__wordmark">esoterica<br>the label</h1>
+      </header>
 
-    <header class="topbar" data-topbar data-over-hero="true">
-      <div class="topbar__brand">
-        <a class="wordmark topbar__wordmark" href="./" aria-label="esoterica, home">esoterica</a>
-        <nav class="topbar__nav topbar__nav--mobile" aria-label="Main">
-          <ul>
-            <li><a href="#shop">Shop</a></li>
-            <li><a href="#about">About</a></li>
-          </ul>
-        </nav>
-      </div>
-      <button type="button" class="topbar__cart" data-cart-toggle aria-haspopup="dialog" aria-controls="cart-drawer">Cart (<span data-cart-count>0</span>)</button>
-    </header>
+      <section class="signup__body" data-signup-body>
+        <p class="signup__tagline">be the first to know when we launch</p>
 
-    <main>
-      <section class="hero" aria-label="Introduction" data-hero>
-        <div class="hero__media" data-hero-media></div>
-        <h1 class="hero__wordmark wordmark">esoterica</h1>
+        <form class="signup__form" data-signup-form novalidate>
+          <div class="field">
+            <label class="field__label" for="signup-email">email</label>
+            <input class="field__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="signup-error">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="signup-phone">mobile</label>
+            <input class="field__input" id="signup-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" aria-describedby="signup-error">
+          </div>
+
+          <fieldset class="consent">
+            <legend class="visually-hidden">What you'd like to hear from us</legend>
+            <label class="consent__option">
+              <input class="consent__box" type="checkbox" name="emailConsent" required>
+              <span>email me</span>
+            </label>
+            <label class="consent__option">
+              <input class="consent__box" type="checkbox" name="smsConsent">
+              <span>text me</span>
+            </label>
+          </fieldset>
+
+          <p class="signup__error" id="signup-error" role="alert" data-signup-error hidden></p>
+
+          <button class="signup__button" type="submit" data-signup-submit>enter</button>
+          <p class="signup__fine">unsubscribe any time. your details stay with esoterica.</p>
+        </form>
       </section>
 
-      <div class="shop-layout">
-        <nav class="side-nav" aria-label="Main">
-          <ul>
-            <li><a href="#shop">Shop</a></li>
-            <li><a href="#about">About</a></li>
-          </ul>
+      <section class="signup__done" data-signup-done hidden>
+        <h2 class="signup__done-title" tabindex="-1" data-signup-done-title>you're in.</h2>
+        <p class="signup__tagline">check your inbox. the first letter comes from bali.</p>
+      </section>
+
+      <footer class="signup__footer">
+        <nav aria-label="esoterica elsewhere">
+          <ul class="signup__links" data-signup-links></ul>
         </nav>
-
-        <section id="shop" class="shop" aria-labelledby="shop-title" tabindex="-1">
-          <h2 id="shop-title" class="visually-hidden">Shop</h2>
-          <ul class="product-grid" data-product-grid></ul>
-        </section>
-
-        <section id="about" class="about" aria-labelledby="about-title" tabindex="-1">
-          <h2 id="about-title" class="section-label">About</h2>
-          <div class="about__inner" data-about></div>
-        </section>
-      </div>
+      </footer>
     </main>
 
-    <footer class="site-footer" data-site-footer></footer>
-
-    <script type="module" src="/src/home.ts"></script>
+    <script type="module" src="/src/signup.ts"></script>
   </body>
 </html>

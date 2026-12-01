@@ -179,6 +179,22 @@ export const site = {
       | string
       | null,
     instagramHandle: '@esotericathelabel',
+    /** Shown in the sign-up page footer. Set to null to hide a link. */
+    tiktok: null as string | null,
+    depop: 'https://www.depop.com/esotericathelabel/' as string | null,
+  },
+  /**
+   * The sign-up page (index.html) sends sign-ups straight to Klaviyo.
+   * Both values come from your Klaviyo account and are safe to publish:
+   *  - publicKey: Settings → Account → API keys → "Public API key / Site ID" (6 characters).
+   *  - listId: Audience → Lists & segments → open your list → the ID in the address bar (6 characters).
+   * Until both are filled in, the form explains that sign-up isn't open yet and saves nothing.
+   */
+  signup: {
+    klaviyoPublicKey: null as string | null,
+    klaviyoListId: null as string | null,
+    /** Shown in Klaviyo as where each person signed up. */
+    source: 'esoterica website sign-up page',
   },
   policies: {
     shipping:
@@ -223,6 +239,9 @@ export function listMissingInfo(): MissingItem[] {
   }
   if (!site.links.contact) missing.push({ area: 'Footer', item: 'Contact destination' });
   if (!site.links.instagram) missing.push({ area: 'Footer', item: 'Instagram URL' });
+  if (!site.signup.klaviyoPublicKey || !site.signup.klaviyoListId) {
+    missing.push({ area: 'Sign-up page', item: 'Klaviyo public key and list ID' });
+  }
   if (!site.policies.shipping) missing.push({ area: 'Policies', item: 'Shipping policy and delivery times' });
   if (!site.policies.returns) missing.push({ area: 'Policies', item: 'Returns policy' });
   if (!site.about.body) missing.push({ area: 'About', item: 'About copy (optional)' });
