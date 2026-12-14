@@ -88,15 +88,10 @@ export const products: Product[] = [
         name: 'Green',
         swatch: '#5b5e45', // approximate; adjust to match the fabric
         status: 'available',
-        // Provisional rock-face portraits; to be replaced with white-background footage.
         images: [
-          { src: `${ROCK}/DSC05261 2.JPG`, alt: 'Prima Top in Green, worn with jeans, front view against a rock face', focus: '50% 30%' },
-          { src: `${ROCK}/DSC05274.JPG`, alt: 'Prima Top in Green, front view with the halter neck tied', focus: '50% 30%' },
-          { src: `${ROCK}/DSC05277.JPG`, alt: 'Prima Top in Green, side view showing the laced side', focus: '50% 40%' },
-          { src: `${ROCK}/DSC05283.JPG`, alt: 'Prima Top in Green, back view showing the open back', focus: '50% 40%' },
-          { src: `${ROCK}/DSC05284.JPG`, alt: 'Prima Top in Green, back view while climbing', focus: '50% 40%' },
-          { src: `${ROCK}/DSC05296.JPG`, alt: 'Prima Top in Green, three-quarter back view', focus: '50% 40%' },
-          { src: `${ROCK}/DSC05363.JPG`, alt: 'Prima Top in Green, close view of the neckline', focus: '50% 30%' },
+          { src: `${ROCK}/prima-top-1-side.jpg`, alt: 'Prima Top in Green, side view on a wicker chair, showing the knotted halter and the hand-laced side', focus: '50% 40%' },
+          { src: `${ROCK}/prima-top-2-front.jpg`, alt: 'Prima Top in Green, front view with knotted halter straps, worn with low-rise jeans', focus: '50% 30%' },
+          { src: `${ROCK}/prima-top-3-set.jpg`, alt: 'Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high', focus: '50% 45%' },
         ],
       },
     ],
@@ -139,21 +134,20 @@ export const site = {
   name: 'esoterica',
   hero: {
     desktop: {
-      src: `${ROCK}/DSC05265 2.JPG`,
-      alt: 'Model climbing a rock face in the Prima Top, seen from behind, with the coast below',
-      focus: '55% 50%',
+      src: `${ROCK}/landing-couch.jpg`,
+      alt: 'The Prima Top in Green worn on a red leather couch, side laces loose, at night',
+      focus: '55% 30%',
     } satisfies ImageRef,
     mobile: {
-      src: `${ROCK}/aperol-side.jpg`,
-      alt: 'Side view of the Prima Top in Green on a balcony, laced detail along the torso, with jeans and an Aperol spritz on the table',
-      focus: '50% 45%',
-      crop: { left: 0.18, top: 0, width: 0.5, height: 1 },
+      src: `${ROCK}/landing-fan.jpg`,
+      alt: 'The Prima Top in Green worn at night, arms raised with a yellow paper fan',
+      focus: '60% 50%',
     } satisfies ImageRef,
   },
   about: {
     image: {
-      src: 'brand assets - web photos/f4535fa6-b9e0-49a2-938c-e67fd8241075.png',
-      alt: 'The word esoterica tattooed inside a lower lip',
+      src: `${ROCK}/landing-aperol.jpg`,
+      alt: 'Side view of the Prima Top in Green on a balcony, laced detail along the torso, with jeans and an Aperol spritz on the table',
       focus: '50% 50%',
     } satisfies ImageRef,
     definition: {
