@@ -252,18 +252,19 @@ p {
 }
 .hero__brand {
   position: absolute;
-  top: 16%;
-  right: 7vw;
+  top: 9%;
+  /* Sits in the dark railing area of the chair photo, clear of the glass. */
+  right: 30vw;
   margin: 0;
   flex-direction: column;
   text-align: center;
 }
 .hero__brand .brand-mark {
-  width: clamp(80px, 8vw, 150px);
+  width: clamp(120px, 12.5vw, 240px);
 }
 .hero__wordmark {
   display: block;
-  font-size: clamp(34px, 3.4vw, 64px);
+  font-size: clamp(50px, 5vw, 96px);
   line-height: 0.95;
   /* Trim Aquiline Two's empty space above and below the letters. */
   margin-top: -0.66em;

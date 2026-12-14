@@ -1,17 +1,18 @@
 {
-  "prima-top-3-set-light": {
-    "width": 1932,
-    "height": 2576,
+  "landing-aperol": {
+    "width": 2576,
+    "height": 1932,
     "widths": [
       480,
       800,
       1200,
       1600,
-      1932
+      2000,
+      2560
     ],
-    "bg": "#6d6257",
-    "source": "esoterica top photos/prima-top-3-set-light.jpg",
-    "sourceMtime": 1797226473812.3289
+    "bg": "#312e29",
+    "source": "esoterica top photos/landing-aperol.jpg",
+    "sourceMtime": 1797218555877.614
   },
   "landing-fan": {
     "width": 1932,
@@ -39,6 +40,20 @@
     "bg": "#c87365",
     "source": "brand assets - web photos/f4535fa6-b9e0-49a2-938c-e67fd8241075.png",
     "sourceMtime": 1789351016675.0364
+  },
+  "prima-top-3-set-light": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1932
+    ],
+    "bg": "#6d6257",
+    "source": "esoterica top photos/prima-top-3-set-light.jpg",
+    "sourceMtime": 1797226473812.3289
   },
   "prima-top-1-side": {
     "width": 1744,
