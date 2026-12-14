@@ -50,8 +50,19 @@ const next: Record<string, ManifestEntry> = {};
 
 for (const [key, ref] of unique) {
   const sourcePath = path.join(root, ref.src);
-  const { mtimeMs } = await stat(sourcePath);
   const prev = manifest[key];
+  const st = await stat(sourcePath).catch(() => null);
+  if (!st) {
+    // Original photo isn't on this computer (photo folders aren't in git).
+    // Keep the versions already in public/images.
+    if (prev && prev.source === ref.src) {
+      next[key] = prev;
+      console.log(`keep  ${key}  (original not on this computer)`);
+      continue;
+    }
+    throw new Error(`Missing photo: ${ref.src}`);
+  }
+  const { mtimeMs } = st;
   if (!force && prev && prev.source === ref.src && prev.sourceMtime === mtimeMs) {
     next[key] = prev;
     console.log(`skip  ${key}`);

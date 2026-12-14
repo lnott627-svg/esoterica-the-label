@@ -9,7 +9,7 @@ const CARD_SIZES = '(min-width: 900px) 34vw, (min-width: 600px) 45vw, 92vw';
 
 const heroMedia = document.querySelector<HTMLElement>('[data-hero-media]')!;
 heroMedia.innerHTML = picture(site.hero.desktop, {
-  sizes: '100vw',
+  sizes: site.hero.split ? '(max-width: 700px) and (orientation: portrait) 100vw, 50vw' : '100vw',
   className: 'hero__picture',
   eager: true,
   mobile: { ref: site.hero.mobile, media: '(max-width: 700px) and (orientation: portrait)' },
@@ -18,6 +18,10 @@ heroMedia.innerHTML = picture(site.hero.desktop, {
 heroMedia.querySelector('img')?.style.removeProperty('object-position');
 heroMedia.style.setProperty('--focus-desktop', site.hero.desktop.focus ?? '50% 50%');
 heroMedia.style.setProperty('--focus-mobile', site.hero.mobile.focus ?? '50% 50%');
+// Light banner photos get a black logo and navigation; dark ones get white.
+document.body.dataset.heroToneDesktop = site.hero.desktop.tone ?? 'dark';
+document.body.dataset.heroToneMobile = site.hero.mobile.tone ?? 'dark';
+document.body.dataset.heroSplit = String(Boolean(site.hero.split));
 
 const cards: string[] = [];
 for (const product of products) {
