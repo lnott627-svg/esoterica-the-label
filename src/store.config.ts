@@ -134,9 +134,9 @@ export const site = {
   name: 'esoterica',
   hero: {
     desktop: {
-      src: `${ROCK}/landing-couch.jpg`,
-      alt: 'The Prima Top in Green worn on a red leather couch, side laces loose, at night',
-      focus: '55% 30%',
+      src: `${ROCK}/landing-aperol.jpg`,
+      alt: 'Side view of the Prima Top in Green on a balcony chair, laced detail along the torso, with jeans and an Aperol spritz on the table',
+      focus: '40% 15%',
     } satisfies ImageRef,
     mobile: {
       src: `${ROCK}/landing-fan.jpg`,
@@ -146,8 +146,8 @@ export const site = {
   },
   about: {
     image: {
-      src: `${ROCK}/landing-aperol.jpg`,
-      alt: 'Side view of the Prima Top in Green on a balcony, laced detail along the torso, with jeans and an Aperol spritz on the table',
+      src: `${ROCK}/landing-couch.jpg`,
+      alt: 'The Prima Top in Green worn on a red leather couch, side laces loose, at night',
       focus: '50% 50%',
     } satisfies ImageRef,
     definition: {

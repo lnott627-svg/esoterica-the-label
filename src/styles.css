@@ -9,7 +9,7 @@
   --topbar-h: 48px;
   --fs: 12px;
   --font: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
-  --font-wordmark: 'Michroma', 'Eurostile', 'Helvetica Neue', Arial, sans-serif;
+  --font-wordmark: 'Aquiline Two', serif;
 }
 
 *,
@@ -125,12 +125,33 @@ p {
   line-height: 1.5;
 }
 
+@font-face {
+  font-family: 'Aquiline Two';
+  src: url('/fonts/aquiline-two.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* The Aquiline Two wordmark is only ever "esoterica the label". */
 .wordmark {
   font-family: var(--font-wordmark);
   font-weight: 400;
   text-transform: lowercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   line-height: 1;
+}
+
+/* Symbol, coloured by the surrounding text colour. */
+.brand-mark {
+  display: block;
+  flex: none;
+  aspect-ratio: 476 / 477;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/esoterica-mark.svg') center / contain no-repeat;
+  mask: url('/brand/esoterica-mark.svg') center / contain no-repeat;
+}
+.brand {
+  display: flex;
+  align-items: center;
 }
 
 /* ---------- Top bar ---------- */
@@ -171,11 +192,22 @@ p {
   gap: 0;
 }
 .topbar__wordmark {
-  font-size: 22px;
   position: absolute;
   left: 50%;
-  top: 12px;
+  top: 10px;
   transform: translateX(-50%);
+  gap: 8px;
+  font-size: 26px;
+  white-space: nowrap;
+}
+.topbar__wordmark .brand-mark {
+  width: 30px;
+}
+/* Aquiline Two sits very low in its line box (tall built-in ascent), so the
+   lowercase letters are lifted to line up with the middle of the symbol. */
+.topbar__wordmark .wordmark {
+  position: relative;
+  top: -0.6em;
 }
 .topbar__cart {
   padding: 4px 0;
@@ -224,11 +256,24 @@ p {
   object-fit: cover;
   object-position: var(--focus-desktop, 50% 50%);
 }
-.hero__wordmark {
+.hero__brand {
   position: absolute;
-  top: 19%;
+  top: 16%;
   left: 7vw;
-  font-size: clamp(22px, 2.5vw, 44px);
+  margin: 0;
+  flex-direction: column;
+  text-align: center;
+}
+.hero__brand .brand-mark {
+  width: clamp(80px, 8vw, 150px);
+}
+.hero__wordmark {
+  display: block;
+  font-size: clamp(34px, 3.4vw, 64px);
+  line-height: 0.95;
+  /* Trim Aquiline Two's empty space above and below the letters. */
+  margin-top: -0.66em;
+  margin-bottom: -0.5em;
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .hero {
@@ -238,12 +283,16 @@ p {
   .hero__picture img {
     object-position: var(--focus-mobile, 50% 50%);
   }
-  .hero__wordmark {
+  .hero__brand {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: clamp(40px, 12vw, 64px);
-    letter-spacing: 0.02em;
+  }
+  .hero__brand .brand-mark {
+    width: clamp(90px, 30vw, 130px);
+  }
+  .hero__wordmark {
+    font-size: clamp(44px, 13vw, 60px);
   }
 }
 
