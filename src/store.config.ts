@@ -44,6 +44,13 @@ export type Product = {
   price: Money | null;
   colours: Colour[];
   sizes: string[] | null;
+  /** How each size is shown to shoppers, e.g. { S: 'S (AU 6–8)' }. Falls back to the size code. */
+  sizeLabels?: Record<string, string>;
+  /**
+   * The product's handle in Shopify (the end of its Shopify URL). Checkout uses it to
+   * find the matching Shopify variant for each colour and size.
+   */
+  shopifyHandle: string;
   /**
    * Size guide. Columns are measurement names (e.g. 'Chest, flat (cm)');
    * rows are sizes. `null` values render as "To supply".
@@ -70,19 +77,12 @@ const ROCK = 'esoterica top photos';
 
 export const products: Product[] = [
   {
-    id: 'relic-top',
+    id: 'prima-top',
     name: 'Prima Top',
     nameConfirmed: true,
     price: { amount: 110, currency: 'AUD' },
+    shopifyHandle: 'prima-top',
     colours: [
-      {
-        id: 'brown',
-        name: 'Brown',
-        swatch: '#5a4232', // approximate; adjust to match the fabric
-        // Flip back to 'available' once real photographs of the Brown colour are added.
-        status: 'planned',
-        images: [],
-      },
       {
         id: 'green',
         name: 'Green',
@@ -99,45 +99,38 @@ export const products: Product[] = [
           { src: `${ROCK}/DSC05363.JPG`, alt: 'Prima Top in Green, close view of the neckline', focus: '50% 30%' },
         ],
       },
-      {
-        // Planned for later. Shown as "coming soon" only once a real photograph is added.
-        id: 'navy',
-        name: 'Navy',
-        swatch: '#1f2738',
-        status: 'planned',
-        images: [],
-      },
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L'],
+    sizeLabels: { S: 'S (AU 6–8)', M: 'M (AU 10–12)', L: 'L (AU 14–16)' },
     sizeGuide: {
       columns: null, // e.g. ['Chest, flat (cm)', 'Length from neck (cm)']
-      rows: null, // e.g. { XS: { 'Chest, flat (cm)': '38', ... }, ... }
-      note: null,
+      rows: null, // e.g. { S: { 'Chest, flat (cm)': '38', ... }, ... }
+      note: 'S fits AU 6–8, M fits AU 10–12 and L fits AU 14–16. The side lacing adjusts, so each size covers two.',
     },
+    // Only used by the old Stripe checkout. Stock now lives in Shopify.
     capacity: {
-      brown: { XS: 4, S: 4, M: 4, L: 4, XL: 4 },
-      green: { XS: 4, S: 4, M: 4, L: 4, XL: 4 },
+      green: { S: 4, M: 4, L: 4 },
     },
     inventory: null,
     details: [
       'Faux suede halter with an open back and long ties.',
-      'Hand-cut bodice that contours with a slight flare.',
+      'Gathered bust, knotted halter straps and a long neck tie.',
       'One side is hand-laced so you can adjust the fit.',
-      'Main: 95% polyester, 5% elastane faux suede.',
+      'Every edge is folded over and finished clean.',
+      'Main: 95% polyester, 5% elastane stretch faux suede.',
       'Lacing: tan wax cord.',
       'Cut, sewn and laced by hand in Brisbane, Australia.',
-      'Made to order just for you.',
     ],
     fit: [
-      'Lilli wears size S.',
+      'S fits AU 6–8, M fits AU 10–12 and L fits AU 14–16.',
       'The laced side adjusts, so you can wear it snug or a little looser.',
-      'If you’re between sizes, we recommend sizing down.',
+      'Lilli wears size S.',
     ],
     care: [
-      'Spot clean, or gently hand wash cold.',
+      'Hand wash cold, separately.',
       'Unlace the cord before washing.',
-      'Lay flat to dry. Don’t tumble dry or iron.',
-      'The raw edges are meant to be raw — faux suede won’t fray.',
+      'Dry flat in the shade.',
+      'Don’t bleach, tumble dry, iron or dry clean.',
     ],
   },
 ];
@@ -174,7 +167,7 @@ export const site = {
   links: {
     contact: 'contact.html' as string | null,
     /** Enquiries from the contact page are addressed here. */
-    contactEmail: 'lnott627@gmail.com',
+    contactEmail: 'hello@esotericathelabel.com.au',
     instagram: 'https://www.instagram.com/esotericathelabel?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==' as
       | string
       | null,
@@ -184,7 +177,7 @@ export const site = {
     depop: 'https://www.depop.com/esotericathelabel/' as string | null,
   },
   /**
-   * The sign-up page (index.html) sends sign-ups straight to Klaviyo.
+   * The sign-up page (signup.html) sends sign-ups straight to Klaviyo.
    * Both values come from your Klaviyo account and are safe to publish:
    *  - publicKey: Settings → Account → API keys → "Public API key / Site ID" (6 characters).
    *  - listId: Audience → Lists & segments → open your list → the ID in the address bar (6 characters).
@@ -196,14 +189,33 @@ export const site = {
     /** Shown in Klaviyo as where each person signed up. */
     source: 'esoterica website sign-up page',
   },
+  /**
+   * Shopify handles checkout, payment and orders. The Storefront access token is the
+   * PUBLIC one from Shopify's Headless channel: it's made to sit in a website.
+   * Never put the private token here.
+   */
+  shopify: {
+    storeDomain: 'x2ebij-n0.myshopify.com',
+    storefrontToken: 'e1d1252364178f32c1b9cabb632c56d0',
+    apiVersion: '2026-10',
+  },
   policies: {
-    shipping:
-      'Every piece is made to order, so please allow 5–7 business days for your top to be made. It then ships with Australia Post Parcel Post (tracked), which usually takes 2–6 business days. Flat rate shipping is $12 Australia-wide. We don’t ship overseas just yet.' as string | null,
-    returns:
-      'Because each top is made just for you, we don’t offer refunds or exchanges for change of mind. If the fit isn’t right, message within 14 days of delivery and we’ll work something out. This doesn’t affect your rights under the Australian Consumer Law — if your piece arrives faulty or not as described, you’re entitled to a repair, replacement or refund.' as string | null,
+    shipping: [
+      'Every esoterica piece is handmade by me in Brisbane. Ready-to-ship pieces are posted within 5 business days.',
+      'Australia: flat $12, sent with Australia Post with tracking. Most orders arrive 2–8 business days after they’re posted.',
+      'International: flat rates by region, shown at checkout, sent with Australia Post International Standard with tracking. Most orders arrive 5–10 business days after they’re posted, plus time in customs. We don’t currently ship to the United States.',
+      'Duties and taxes: your country may charge import duties, taxes or handling fees when your order arrives. These are paid by you and aren’t included in our prices.',
+      'You’ll get a tracking link by email as soon as your order is posted. Questions? Email hello@esotericathelabel.com.au',
+    ].join('\n\n') as string | null,
+    returns: [
+      'Please choose carefully. We don’t offer refunds or exchanges if you change your mind, including if you order the wrong size. Check the fit notes or email us before ordering, and we’ll help you find your fit. The side lacing adjusts, so each size has some give.',
+      'Your rights under the Australian Consumer Law: our products come with guarantees that can’t be excluded under the Australian Consumer Law. If your item is faulty, isn’t as described, or has a major problem, you’re entitled to a refund or replacement. For a minor problem, we’ll repair or replace it within a reasonable time.',
+      'Each piece is handmade, so small variations in lacing and finish are part of the design.',
+      'To make a claim, email hello@esotericathelabel.com.au with your order number and photos of the problem. If your item is faulty, we’ll cover the return postage.',
+    ].join('\n\n') as string | null,
   },
   /**
-   * Charged on the server and shown before payment. Provisional until a carrier
+   * Charged on the server (old Stripe checkout only) and shown before payment. Provisional until a carrier
    * is chosen — change the amount here, not in the browser.
    */
   shippingRate: {

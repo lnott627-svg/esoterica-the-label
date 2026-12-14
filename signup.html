@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>esoterica — join the list</title>
+    <meta name="description" content="esoterica, the label. Handmade pieces released in small drops. Leave your email and you'll hear first.">
+    <meta name="theme-color" content="#321933">
+    <meta property="og:title" content="esoterica the label">
+    <meta property="og:description" content="Be the first to know when the next drop lands.">
+    <link rel="preload" href="/fonts/aquiline-two.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  </head>
+  <body class="signup-page">
+    <main class="signup">
+      <header class="signup__header">
+        <img class="signup__mark" src="/brand/esoterica-mark.svg" alt="" width="221" height="221">
+        <h1 class="signup__wordmark">esoterica<br>the label</h1>
+      </header>
+
+      <section class="signup__body" data-signup-body>
+        <p class="signup__tagline">be the first to know when the next drop lands</p>
+
+        <form class="signup__form" data-signup-form novalidate>
+          <div class="field">
+            <label class="field__label" for="signup-email">email</label>
+            <input class="field__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="signup-error">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="signup-phone">mobile</label>
+            <input class="field__input" id="signup-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" aria-describedby="signup-error">
+          </div>
+
+          <fieldset class="consent">
+            <legend class="visually-hidden">What you'd like to hear from us</legend>
+            <label class="consent__option">
+              <input class="consent__box" type="checkbox" name="emailConsent" required>
+              <span>email me</span>
+            </label>
+            <label class="consent__option">
+              <input class="consent__box" type="checkbox" name="smsConsent">
+              <span>text me</span>
+            </label>
+          </fieldset>
+
+          <p class="signup__error" id="signup-error" role="alert" data-signup-error hidden></p>
+
+          <button class="signup__button" type="submit" data-signup-submit>enter</button>
+          <p class="signup__fine">unsubscribe any time. your details stay with esoterica.</p>
+        </form>
+      </section>
+
+      <section class="signup__done" data-signup-done hidden>
+        <h2 class="signup__tagline signup__done-message" tabindex="-1" data-signup-done-title>you're in, check your inbox</h2>
+      </section>
+
+      <footer class="signup__footer">
+        <nav aria-label="esoterica elsewhere">
+          <ul class="signup__links" data-signup-links></ul>
+        </nav>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/signup.ts"></script>
+  </body>
+</html>

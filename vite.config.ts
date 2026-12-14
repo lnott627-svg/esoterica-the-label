@@ -10,8 +10,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        signup: resolve(import.meta.dirname, 'index.html'),
-        shop: resolve(import.meta.dirname, 'shop.html'),
+        home: resolve(import.meta.dirname, 'index.html'),
+        signup: resolve(import.meta.dirname, 'signup.html'),
         product: resolve(import.meta.dirname, 'product.html'),
         policies: resolve(import.meta.dirname, 'policies.html'),
         contact: resolve(import.meta.dirname, 'contact.html'),
