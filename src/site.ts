@@ -5,6 +5,7 @@ import { listMissingInfo, site } from './store.config.ts';
 import { escapeHtml, formatMoney, todo } from './format.ts';
 import { imageEntry, photoToCome, picture } from './images.ts';
 import { bindFitFields, fitFieldsHtml, fitSummary, readFit } from './fit-fields.ts';
+import { CheckoutError, clearCartIfOrdered, createCheckout, sizeLabel } from './shopify.ts';
 
 let drawer: HTMLDialogElement;
 let announcer: HTMLElement;
@@ -34,7 +35,8 @@ function lineHtml(line: cart.CartLine): string {
   const product = cart.findProduct(line.productId)!;
   const colour = product.colours.find((c) => c.id === line.colourId)!;
   const price = cart.unitPrice(line);
-  const label = `${product.name}, ${colour.name}, size ${line.size}`;
+  const size = sizeLabel(product, line.size);
+  const label = `${product.name}, ${colour.name}, size ${size}`;
   const summary = fitSummary(line.fit);
   const fitId = `fit-${btoa(line.key).replace(/[^a-z0-9]/gi, '')}`;
   return `<li class="cart-line" data-key="${escapeHtml(line.key)}">
@@ -46,7 +48,7 @@ function lineHtml(line: cart.CartLine): string {
       </div>
       <dl class="cart-line__meta">
         <div><dt>Colour</dt><dd>${escapeHtml(colour.name)}</dd></div>
-        <div><dt>Size</dt><dd>${escapeHtml(line.size)}</dd></div>
+        <div><dt>Size</dt><dd>${escapeHtml(size)}</dd></div>
       </dl>
       <div class="cart-line__fit">
         <p class="muted">${summary ? `Fit details: ${escapeHtml(summary)}` : 'No fit details added'}</p>
@@ -113,9 +115,10 @@ function buildDrawer() {
       <div class="drawer__body"></div>
       <div class="drawer__foot" hidden>
         <div class="drawer__subtotal"><span>Subtotal</span><span data-subtotal></span></div>
-        <p class="muted" data-checkout-note>Shipping within Australia is added on the next page, before you pay. You’ll enter your email and delivery address on Stripe. No account is needed.</p>
-        <a class="button" href="checkout.html" data-checkout>Checkout</a>
+        <p class="muted" data-checkout-note>Shipping is added at checkout, before you pay. You’ll enter your email and delivery address on our secure Shopify checkout. No account is needed.</p>
+        <button type="button" class="button" data-checkout data-action="checkout">Checkout</button>
         <button type="button" class="button" data-checkout-disabled disabled hidden>Checkout unavailable</button>
+        <p class="field-error" role="alert" data-checkout-error></p>
       </div>
     </div>`;
   document.body.append(drawer);
@@ -126,6 +129,7 @@ function buildDrawer() {
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === 'close') return closeCart();
+    if (action === 'checkout') return void goToCheckout(btn);
     const li = btn.closest<HTMLElement>('.cart-line');
     if (!li) return;
     const key = li.dataset.key!;
@@ -183,6 +187,38 @@ function buildDrawer() {
   });
 }
 
+let checkingOut = false;
+
+async function goToCheckout(button: HTMLButtonElement) {
+  if (checkingOut) return;
+  checkingOut = true;
+  const error = drawer.querySelector<HTMLElement>('[data-checkout-error]')!;
+  error.textContent = '';
+  button.disabled = true;
+  button.textContent = 'Opening checkout…';
+  try {
+    window.location.href = await createCheckout();
+  } catch (e) {
+    error.textContent = e instanceof CheckoutError ? e.message : 'Checkout couldn’t start. Please try again.';
+    announce(error.textContent);
+    button.disabled = false;
+    button.textContent = 'Checkout';
+    checkingOut = false;
+  }
+}
+
+// Coming back from Shopify's checkout with the page restored from the back/forward cache.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  checkingOut = false;
+  const button = drawer?.querySelector<HTMLButtonElement>('[data-checkout]');
+  if (button) {
+    button.disabled = false;
+    button.textContent = 'Checkout';
+  }
+  void clearCartIfOrdered();
+});
+
 let lastTrigger: HTMLElement | null = null;
 
 export function openCart(trigger?: HTMLElement | null) {
@@ -211,6 +247,7 @@ function footerHtml(): string {
         <li>${link(escapeHtml(instagramHandle || 'Instagram'), instagram, true)}</li>
         <li><a href="policies.html#shipping">Shipping</a></li>
         <li><a href="policies.html#returns">Returns</a></li>
+        <li><a href="signup.html">Join the list</a></li>
       </ul>
     </nav>
     <p class="footer__legal">© ${new Date().getFullYear()} ${escapeHtml(site.name)}</p>`;
@@ -235,6 +272,7 @@ export function initSite() {
   if (footer) footer.innerHTML = footerHtml();
 
   updateCounts();
+  void clearCartIfOrdered();
   cart.subscribe(() => {
     updateCounts();
     if (drawer.open && !drawer.contains(document.activeElement)) renderDrawer();

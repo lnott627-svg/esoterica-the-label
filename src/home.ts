@@ -53,7 +53,7 @@ document.querySelector('[data-about]')!.innerHTML = `
   <div class="about__text">
     <p>${escapeHtml(about.definition.word)}<br>${escapeHtml(about.definition.pronunciation)}</p>
     <p>${escapeHtml(about.definition.meaning)}</p>
-    ${about.body ? `<p>${escapeHtml(about.body)}</p>` : `<p>${todo('about copy (optional)')}</p>`}
+    ${about.body ? `<p>${escapeHtml(about.body)}</p>` : ''}
   </div>`;
 
 // Topbar switches from white-on-photo to black-on-white once the hero has scrolled away.

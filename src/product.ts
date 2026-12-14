@@ -4,13 +4,15 @@ import { products, site, type Colour, type Product } from './store.config.ts';
 import { escapeHtml, formatMoney, todo } from './format.ts';
 import { photoToCome, picture } from './images.ts';
 import { bindFitFields, fitFieldsHtml, readFit } from './fit-fields.ts';
+import { findVariant, loadVariants, sizeLabel } from './shopify.ts';
 
 initSite();
 
 const params = new URLSearchParams(location.search);
 const product: Product = products.find((p) => p.id === params.get('id')) ?? products[0];
 const colours = product.colours.filter((c) => c.status === 'available');
-let colour: Colour | undefined = colours.find((c) => c.id === params.get('colour'));
+let colour: Colour | undefined =
+  colours.find((c) => c.id === params.get('colour')) ?? (colours.length === 1 ? colours[0] : undefined);
 
 const root = document.querySelector<HTMLElement>('[data-pdp]')!;
 document.title = `${product.name} — ${site.name}`;
@@ -40,20 +42,28 @@ function sizeGuideHtml(): string {
   const g = product.sizeGuide;
   const sizes = product.sizes ?? [];
   if (!g.columns || !g.rows) {
-    return `<p>${todo('garment measurements for each size')}</p>
-      <p class="muted">Sizes available: ${sizes.map(escapeHtml).join(', ') || todo('sizes')}</p>`;
+    return `<p>Sizes available: ${sizes.map((s) => escapeHtml(sizeLabel(product, s))).join(', ')}.</p>
+      ${g.note ? `<p class="muted">${escapeHtml(g.note)}</p>` : ''}
+      <p class="muted">Not sure? Email <a href="mailto:${escapeHtml(site.links.contactEmail)}">${escapeHtml(site.links.contactEmail)}</a> and we’ll help you find your fit.</p>`;
   }
   const head = g.columns.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('');
   const body = sizes
     .map((s) => {
       const row = g.rows![s] ?? {};
       const cells = g.columns!.map((c) => `<td>${row[c] ? escapeHtml(row[c]!) : todo('value')}</td>`).join('');
-      return `<tr><th scope="row">${escapeHtml(s)}</th>${cells}</tr>`;
+      return `<tr><th scope="row">${escapeHtml(sizeLabel(product, s))}</th>${cells}</tr>`;
     })
     .join('');
   return `<table class="size-table"><caption class="visually-hidden">Garment measurements by size</caption>
     <thead><tr><th scope="col">Size</th>${head}</tr></thead><tbody>${body}</tbody></table>
     ${g.note ? `<p class="muted">${escapeHtml(g.note)}</p>` : ''}`;
+}
+
+function paragraphs(text: string): string {
+  return text
+    .split(/\n{2,}/)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('');
 }
 
 const price = product.price ? formatMoney(product.price.amount, product.price.currency) : null;
@@ -92,7 +102,7 @@ root.innerHTML = `
                 .map(
                   (s) => `<label class="choice">
                     <input type="radio" name="size" value="${escapeHtml(s)}">
-                    <span class="choice__box">${escapeHtml(s)}</span>
+                    <span class="choice__box" data-size-label="${escapeHtml(s)}">${escapeHtml(sizeLabel(product, s))}</span>
                   </label>`,
                 )
                 .join('')}</div>`
@@ -124,7 +134,6 @@ root.innerHTML = `
       <details class="accordion">
         <summary>Fit</summary>
         <div class="accordion__body">
-          ${sizes.length ? `<p>Available in ${sizes.map(escapeHtml).join(', ')}.</p>` : ''}
           ${listOrTodo(product.fit, 'fit notes')}
         </div>
       </details>
@@ -135,8 +144,8 @@ root.innerHTML = `
       <details class="accordion">
         <summary>Shipping and Returns</summary>
         <div class="accordion__body">
-          <p>${site.policies.shipping ? escapeHtml(site.policies.shipping) : todo('shipping policy and delivery times')}</p>
-          <p>${site.policies.returns ? escapeHtml(site.policies.returns) : todo('returns policy')}</p>
+          ${site.policies.shipping ? paragraphs(site.policies.shipping) : `<p>${todo('shipping policy and delivery times')}</p>`}
+          ${site.policies.returns ? paragraphs(site.policies.returns) : `<p>${todo('returns policy')}</p>`}
           <p><a href="policies.html">Shipping and returns information</a></p>
         </div>
       </details>
@@ -209,8 +218,12 @@ form.addEventListener('submit', (e) => {
     return;
   }
 
+  if (sizeInput.disabled) {
+    setError('size', 'That size has sold out.');
+    return;
+  }
   cart.addLine({ productId: product.id, colourId: colourInput.value, size: sizeInput.value, fit: readFit(fitPanel) });
-  announce(`${product.name}, ${colour?.name}, size ${sizeInput.value} added to cart`);
+  announce(`${product.name}, ${colour?.name}, size ${sizeLabel(product, sizeInput.value)} added to cart`);
   openCart(form.querySelector<HTMLElement>('button[type="submit"]'));
 });
 
@@ -223,4 +236,27 @@ sizeGuide.addEventListener('keydown', (e) => {
     e.preventDefault();
     sizeGuide.close();
   }
+});
+
+/** Greys out sizes that Shopify says have sold out for the chosen colour. */
+async function markSoldOut(): Promise<void> {
+  let variants;
+  try {
+    variants = await loadVariants(product);
+  } catch {
+    return; // Checkout will explain if Shopify can't be reached.
+  }
+  if (!variants) return;
+  for (const input of form.querySelectorAll<HTMLInputElement>('input[name="size"]')) {
+    const variant = colour ? findVariant(product, colour.id, input.value, variants) : undefined;
+    const soldOut = Boolean(colour) && !variant?.availableForSale;
+    input.disabled = soldOut;
+    if (soldOut && input.checked) input.checked = false;
+    const label = form.querySelector<HTMLElement>(`[data-size-label="${CSS.escape(input.value)}"]`)!;
+    label.textContent = `${sizeLabel(product, input.value)}${soldOut ? ' (sold out)' : ''}`;
+  }
+}
+void markSoldOut();
+form.addEventListener('change', (e) => {
+  if ((e.target as HTMLInputElement).name === 'colour') void markSoldOut();
 });

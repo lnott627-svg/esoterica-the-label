@@ -43,7 +43,7 @@ form.addEventListener('submit', async (event) => {
     return showError('Please enter your email address.', emailInput);
   }
   if (!emailConsent.checked) {
-    return showError('Tick "email me" so we can let you know when we launch.', emailConsent);
+    return showError('Tick "email me" so we can let you know about new drops.', emailConsent);
   }
 
   const phoneRaw = phoneInput.value.trim();
@@ -152,7 +152,7 @@ function renderLinks() {
   const links: { label: string; extra?: string; href: string | null }[] = [
     { label: 'tiktok', href: site.links.tiktok },
     { label: 'instagram', href: site.links.instagram },
-    { label: 'the prima top, on depop', extra: ' until the first drop', href: site.links.depop },
+    { label: 'shop the prima top', href: './' },
   ];
   const list = document.querySelector<HTMLElement>('[data-signup-links]')!;
   for (const link of links) {

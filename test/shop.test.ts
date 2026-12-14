@@ -15,7 +15,7 @@ const ORIGIN = 'http://127.0.0.1:5173';
 const stripe = new Stripe('sk_test_esoterica');
 
 const green = {
-  productId: 'relic-top',
+  productId: 'prima-top',
   colourId: 'green',
   size: 'M',
   quantity: 1,
@@ -141,7 +141,7 @@ function reservationId(db: ShopDb): string {
 describe('checkout pricing and capacity', () => {
   test('prices and shipping are taken from the server, and fit answers are optional', async () => {
     const { shop, payments } = harness();
-    const quote = shop.quote([{ ...green, fit: {} }, { productId: 'relic-top', colourId: 'brown', size: 'S', quantity: 2 }]);
+    const quote = shop.quote([{ ...green, fit: {} }, { productId: 'prima-top', colourId: 'brown', size: 'S', quantity: 2 }]);
     assert.equal(quote.subtotal, formatMoney(110 + 220));
     assert.equal(quote.shipping, formatMoney(12));
     assert.equal(quote.total, formatMoney(342));
@@ -150,7 +150,7 @@ describe('checkout pricing and capacity', () => {
     assert.equal(quote.lines[1].quantity, 2);
 
     const started = await shop.startCheckout(
-      [{ ...green, fit: {} }, { productId: 'relic-top', colourId: 'brown', size: 'S', quantity: 2 }],
+      [{ ...green, fit: {} }, { productId: 'prima-top', colourId: 'brown', size: 'S', quantity: 2 }],
       'checkout-key-1',
       ORIGIN,
     );
@@ -161,7 +161,7 @@ describe('checkout pricing and capacity', () => {
     assert.match(payments.created[0].cancelUrl, /\/checkout-cancel\.html\?reservation=/);
 
     const again = await shop.startCheckout(
-      [{ ...green, fit: {} }, { productId: 'relic-top', colourId: 'brown', size: 'S', quantity: 2 }],
+      [{ ...green, fit: {} }, { productId: 'prima-top', colourId: 'brown', size: 'S', quantity: 2 }],
       'checkout-key-1',
       ORIGIN,
     );
@@ -174,7 +174,7 @@ describe('checkout pricing and capacity', () => {
     await shop.startCheckout(
       [
         green,
-        { productId: 'relic-top', colourId: 'brown', size: 'L', quantity: 2, fit: { bustSize: 'M' } },
+        { productId: 'prima-top', colourId: 'brown', size: 'L', quantity: 2, fit: { bustSize: 'M' } },
       ],
       'fit-lines-key',
       ORIGIN,
@@ -291,7 +291,7 @@ describe('checkout pricing and capacity', () => {
 
   test('invalid lines are rejected and payments stay off without Stripe', async () => {
     const { shop } = harness();
-    assert.throws(() => shop.quote([{ productId: 'relic-top', colourId: 'navy', size: 'M', quantity: 1 }]), /isn’t available/);
+    assert.throws(() => shop.quote([{ productId: 'prima-top', colourId: 'navy', size: 'M', quantity: 1 }]), /isn’t available/);
     assert.throws(() => shop.quote([{ ...green, fit: { topSize: 'tiny' } }]), /valid answer/);
     assert.throws(() => shop.quote([{ ...green, quantity: 0 }]), /quantity/);
 
