@@ -252,8 +252,9 @@ p {
 }
 .hero__brand {
   position: absolute;
-  top: 16%;
-  right: 7vw;
+  top: 14%;
+  /* Sits in the dark railing area of the chair photo, clear of the glass. */
+  right: 30vw;
   margin: 0;
   flex-direction: column;
   text-align: center;

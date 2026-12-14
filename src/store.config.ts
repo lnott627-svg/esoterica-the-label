@@ -91,9 +91,9 @@ export const products: Product[] = [
         swatch: '#5b5e45', // approximate; adjust to match the fabric
         status: 'available',
         images: [
+          { src: `${ROCK}/prima-top-3-set-light.jpg`, alt: 'Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high', focus: '50% 45%' },
           { src: `${ROCK}/prima-top-1-side.jpg`, alt: 'Prima Top in Green, side view on a wicker chair, showing the knotted halter and the hand-laced side', focus: '50% 40%' },
           { src: `${ROCK}/prima-top-2-front.jpg`, alt: 'Prima Top in Green, front view with knotted halter straps, worn with low-rise jeans', focus: '50% 30%' },
-          { src: `${ROCK}/prima-top-3-set-light.jpg`, alt: 'Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high', focus: '50% 45%' },
         ],
       },
     ],
@@ -138,12 +138,12 @@ export const site = {
     // tone: 'light' = a light photo, so the logo and top navigation sit on it in black.
     // split: on desktop, show the whole photo on the left half and the logo on a cream
     // panel on the right (for portrait photos). false = photo fills the whole banner.
-    split: true,
+    split: false,
     desktop: {
-      src: `${ROCK}/prima-top-3-set-light.jpg`,
-      alt: 'The Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high',
-      focus: '50% 30%',
-      tone: 'light',
+      src: `${ROCK}/landing-aperol.jpg`,
+      alt: 'Side view of the Prima Top in Green on a balcony chair, laced detail along the torso, with jeans and an Aperol spritz on the table',
+      focus: '40% 15%',
+      tone: 'dark',
     } satisfies ImageRef,
     mobile: {
       src: `${ROCK}/landing-fan.jpg`,
