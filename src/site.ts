@@ -1,4 +1,3 @@
-import '@fontsource/michroma/latin-400.css';
 import './styles.css';
 import * as cart from './cart.ts';
 import { listMissingInfo, site } from './store.config.ts';
