@@ -3,7 +3,6 @@ import * as cart from './cart.ts';
 import { products, site, type Colour, type Product } from './store.config.ts';
 import { escapeHtml, formatMoney, todo } from './format.ts';
 import { photoToCome, picture } from './images.ts';
-import { bindFitFields, fitFieldsHtml, readFit } from './fit-fields.ts';
 import { findVariant, loadVariants, sizeLabel } from './shopify.ts';
 
 initSite();
@@ -113,16 +112,6 @@ root.innerHTML = `
 
       <button type="button" class="text-button pdp__size-guide" data-open-size-guide aria-haspopup="dialog">Size guide</button>
 
-      <div class="fit-survey">
-        <button type="button" class="disclosure" aria-expanded="false" aria-controls="fit-survey-panel" data-fit-toggle>
-          Add fit details (optional)<span class="disclosure__icon" aria-hidden="true"></span>
-        </button>
-        <div class="fit-survey__panel" id="fit-survey-panel" hidden data-fit-panel>
-          <p class="fit-survey__intro">Want us to take your proportions into account? Answer whichever questions you’re comfortable with. You can leave any or all of them blank.</p>
-          ${fitFieldsHtml('survey')}
-        </div>
-      </div>
-
       <button type="submit" class="button" ${price ? '' : 'disabled'}>Add to cart</button>
     </form>
 
@@ -194,15 +183,6 @@ form.addEventListener('change', (e) => {
   }
 });
 
-const fitToggle = root.querySelector<HTMLButtonElement>('[data-fit-toggle]')!;
-const fitPanel = root.querySelector<HTMLElement>('[data-fit-panel]')!;
-bindFitFields(fitPanel);
-fitToggle.addEventListener('click', () => {
-  const open = fitPanel.hidden;
-  fitPanel.hidden = !open;
-  fitToggle.setAttribute('aria-expanded', String(open));
-});
-
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const colourInput = form.querySelector<HTMLInputElement>('input[name="colour"]:checked');
@@ -222,7 +202,7 @@ form.addEventListener('submit', (e) => {
     setError('size', 'That size has sold out.');
     return;
   }
-  cart.addLine({ productId: product.id, colourId: colourInput.value, size: sizeInput.value, fit: readFit(fitPanel) });
+  cart.addLine({ productId: product.id, colourId: colourInput.value, size: sizeInput.value, fit: {} });
   announce(`${product.name}, ${colour?.name}, size ${sizeLabel(product, sizeInput.value)} added to cart`);
   openCart(form.querySelector<HTMLElement>('button[type="submit"]'));
 });

@@ -201,13 +201,7 @@ p {
   white-space: nowrap;
 }
 .topbar__wordmark .brand-mark {
-  width: 30px;
-}
-/* Aquiline Two sits very low in its line box (tall built-in ascent), so the
-   lowercase letters are lifted to line up with the middle of the symbol. */
-.topbar__wordmark .wordmark {
-  position: relative;
-  top: -0.6em;
+  width: 38px;
 }
 .topbar__cart {
   padding: 4px 0;
@@ -259,7 +253,7 @@ p {
 .hero__brand {
   position: absolute;
   top: 16%;
-  left: 7vw;
+  right: 7vw;
   margin: 0;
   flex-direction: column;
   text-align: center;
@@ -293,6 +287,40 @@ p {
   }
   .hero__wordmark {
     font-size: clamp(44px, 13vw, 60px);
+  }
+}
+
+/* Banner tone: a light photo gets a black logo and navigation, a dark one white.
+   Set per photo with `tone` in store.config.ts. */
+@media not ((max-width: 700px) and (orientation: portrait)) {
+  /* Split banner: whole photo on the left half, logo on a cream panel on the right. */
+  body[data-hero-split='true'] .hero {
+    background: #ede4d3;
+  }
+  body[data-hero-split='true'] .hero__media {
+    right: 50%;
+    width: auto;
+  }
+  body[data-hero-split='true'] .hero__brand {
+    top: 50%;
+    right: 25%;
+    transform: translate(50%, -50%);
+  }
+  body[data-hero-split='true'] .hero__brand .brand-mark {
+    width: clamp(100px, 10vw, 180px);
+  }
+  body[data-hero-split='true'] .hero__wordmark {
+    font-size: clamp(44px, 4.4vw, 84px);
+  }
+  body[data-hero-tone-desktop='light'] .hero,
+  body[data-hero-tone-desktop='light'] .topbar[data-over-hero='true'] {
+    color: var(--ink);
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  body[data-hero-tone-mobile='light'] .hero,
+  body[data-hero-tone-mobile='light'] .topbar[data-over-hero='true'] {
+    color: var(--ink);
   }
 }
 

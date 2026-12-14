@@ -20,6 +20,8 @@ export type ImageRef = {
   focus?: string;
   /** Optional crop in fractions of the original (applied before resizing). */
   crop?: { left: number; top: number; width: number; height: number };
+  /** Banner only: 'light' photo = black logo and navigation on top of it; 'dark' = white. */
+  tone?: 'light' | 'dark';
 };
 
 export type ColourStatus = 'available' | 'planned';
@@ -91,7 +93,7 @@ export const products: Product[] = [
         images: [
           { src: `${ROCK}/prima-top-1-side.jpg`, alt: 'Prima Top in Green, side view on a wicker chair, showing the knotted halter and the hand-laced side', focus: '50% 40%' },
           { src: `${ROCK}/prima-top-2-front.jpg`, alt: 'Prima Top in Green, front view with knotted halter straps, worn with low-rise jeans', focus: '50% 30%' },
-          { src: `${ROCK}/prima-top-3-set.jpg`, alt: 'Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high', focus: '50% 45%' },
+          { src: `${ROCK}/prima-top-3-set-light.jpg`, alt: 'Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high', focus: '50% 45%' },
         ],
       },
     ],
@@ -133,21 +135,27 @@ export const products: Product[] = [
 export const site = {
   name: 'esoterica',
   hero: {
+    // tone: 'light' = a light photo, so the logo and top navigation sit on it in black.
+    // split: on desktop, show the whole photo on the left half and the logo on a cream
+    // panel on the right (for portrait photos). false = photo fills the whole banner.
+    split: true,
     desktop: {
-      src: `${ROCK}/landing-aperol.jpg`,
-      alt: 'Side view of the Prima Top in Green on a balcony chair, laced detail along the torso, with jeans and an Aperol spritz on the table',
-      focus: '40% 15%',
+      src: `${ROCK}/prima-top-3-set-light.jpg`,
+      alt: 'The Prima Top and matching skirt in Green, worn in a hallway with the neck tie wrapped high',
+      focus: '50% 30%',
+      tone: 'light',
     } satisfies ImageRef,
     mobile: {
       src: `${ROCK}/landing-fan.jpg`,
       alt: 'The Prima Top in Green worn at night, arms raised with a yellow paper fan',
       focus: '60% 50%',
+      tone: 'dark',
     } satisfies ImageRef,
   },
   about: {
     image: {
-      src: `${ROCK}/landing-couch.jpg`,
-      alt: 'The Prima Top in Green worn on a red leather couch, side laces loose, at night',
+      src: 'brand assets - web photos/f4535fa6-b9e0-49a2-938c-e67fd8241075.png',
+      alt: 'The word esoterica tattooed inside a lower lip',
       focus: '50% 50%',
     } satisfies ImageRef,
     definition: {
