@@ -82,7 +82,7 @@ export const products: Product[] = [
     id: 'prima-top',
     name: 'Prima Top',
     nameConfirmed: true,
-    price: { amount: 110, currency: 'AUD' },
+    price: { amount: 140, currency: 'AUD' },
     shopifyHandle: 'prima-top',
     colours: [
       {
