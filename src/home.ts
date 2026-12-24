@@ -1,9 +1,11 @@
+import { initPopup } from './popup.ts';
 import { initSite } from './site.ts';
 import { products, site } from './store.config.ts';
 import { escapeHtml, formatMoney, todo } from './format.ts';
 import { photoToCome, picture } from './images.ts';
 
 initSite();
+initPopup();
 
 const CARD_SIZES = '(min-width: 900px) 34vw, (min-width: 600px) 45vw, 92vw';
 

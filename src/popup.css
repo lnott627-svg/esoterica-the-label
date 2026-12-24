@@ -1,0 +1,131 @@
+/* Sign-up pop-up, in the same plum and cream as the sign-up page. */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.popup {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  background: #321933;
+  color: #ede4d3;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+@starting-style {
+  .popup[open] {
+    opacity: 0;
+  }
+}
+.popup:focus {
+  outline: none;
+}
+.popup__panel {
+  position: relative;
+  padding: 32px 28px 28px;
+  text-align: center;
+}
+.popup__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.popup__mark {
+  width: 60px;
+  margin: 0 auto 18px;
+}
+.popup__title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.popup__text {
+  margin-top: 10px;
+  color: #cfc2ae;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.popup__form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  text-align: left;
+}
+.popup__field {
+  display: grid;
+  gap: 6px;
+  color: #cfc2ae;
+  font-size: 13px;
+}
+.popup__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #8a7562;
+  border-radius: 0;
+  background: transparent;
+  color: #ede4d3;
+  font-size: 16px; /* 16px stops iPhones zooming in on tap */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.popup__input::placeholder {
+  color: #9c8b78;
+  opacity: 1;
+}
+.popup__input[aria-invalid='true'] {
+  border-color: #ffb4a8;
+}
+.popup__consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.popup__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #ede4d3;
+}
+.popup__error {
+  color: #ffb4a8;
+  font-size: 14px;
+}
+.popup__button {
+  min-height: 48px;
+  border: 0;
+  background: #ede4d3;
+  color: #2a1c14;
+  font-size: 16px;
+  cursor: pointer;
+}
+.popup__button:hover {
+  background: #fff8ea;
+}
+.popup__button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.popup__fine {
+  color: #b3a390;
+  font-size: 12px;
+  text-align: center;
+}
