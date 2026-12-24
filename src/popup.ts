@@ -66,7 +66,7 @@ function open(publicKey: string, listId: string) {
           </label>
           <p class="popup__error" id="popup-error" role="alert" hidden></p>
           <button class="popup__button" type="submit">${escapeHtml(popup.button)}</button>
-          <p class="popup__fine">by joining, you agree to get marketing emails from esoterica. unsubscribe any time.</p>
+          <p class="popup__fine">by joining, you agree to get marketing emails from esoterica.</p>
         </form>
       </div>
       <div data-popup-done hidden>
