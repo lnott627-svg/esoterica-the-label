@@ -5,6 +5,7 @@ import { createHandler, serveDist } from './http.ts';
 import { createNotifier } from './notify.ts';
 import { createStripePayments } from './payments.ts';
 import { Shop } from './shop.ts';
+import { createMailer } from './withdraw.ts';
 
 loadEnv();
 
@@ -22,12 +23,16 @@ if (process.env.NODE_ENV === 'production' && !process.env.PUBLIC_URL) {
 
 const shop = new Shop(db, payments, createNotifier());
 
+const sendMail = createMailer();
+if (!sendMail) console.warn('[esoterica] RESEND_API_KEY and ORDER_FROM_EMAIL are not set. The withdrawal form asks people to email instead.');
+
 const next = await createNext();
 const handler = createHandler({
   shop,
   db,
   adminPassword: process.env.ADMIN_PASSWORD ?? '',
   next,
+  sendMail,
 });
 
 const port = Number(process.env.PORT ?? 5173);
