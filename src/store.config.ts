@@ -216,7 +216,7 @@ export const site = {
     shipping: [
       'Every esoterica piece is handmade by me in Brisbane. Ready-to-ship pieces are posted within 5 business days.',
       'Australia: flat $12, sent with Australia Post with tracking. Most orders arrive 2–8 business days after they’re posted.',
-      'International: flat rates by region, shown at checkout, sent with Australia Post International Standard with tracking. Most orders arrive 5–10 business days after they’re posted, plus time in customs. We don’t currently ship to the United States.',
+      'International: flat rates by region, shown at checkout, sent with Australia Post International Standard with tracking. Most orders arrive 5–10 business days after they’re posted, plus time in customs. We don’t currently ship to the United States, and shipping to the UK and Europe is paused for now.',
       'Duties and taxes: your country may charge import duties, taxes or handling fees when your order arrives. These are paid by you and aren’t included in our prices.',
       'You’ll get a tracking link by email as soon as your order is posted. Questions? Email hello@esotericathelabel.com.au',
     ].join('\n\n') as string | null,
