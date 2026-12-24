@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Withdraw from contract — esoterica</title>
+    <link rel="preload" href="/fonts/aquiline-two.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  </head>
+  <body class="page-contact">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="topbar topbar--solid">
+      <div class="topbar__brand">
+        <a class="topbar__wordmark brand" href="./" aria-label="esoterica the label, shop"><span class="brand-mark" aria-hidden="true"></span></a>
+        <nav class="topbar__nav" aria-label="Main">
+          <ul>
+            <li><a href="./#shop">Shop</a></li>
+            <li><a href="./#about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+      <button type="button" class="topbar__cart" data-cart-toggle aria-haspopup="dialog" aria-controls="cart-drawer">Cart (<span data-cart-count>0</span>)</button>
+    </header>
+
+    <main id="content" class="contact" tabindex="-1">
+      <h1 class="section-label">Withdraw from contract</h1>
+      <p class="contact__intro">For UK and EU orders. You can change your mind for any reason within 14 days of your order arriving. <a href="policies.html#returns">How returns work</a></p>
+
+      <form class="contact-form" data-withdraw-form novalidate>
+        <div class="field">
+          <label class="field-label" for="withdraw-name">Name</label>
+          <input class="input" id="withdraw-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="withdraw-name-error">
+          <p class="field-error" id="withdraw-name-error" data-error="name"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="withdraw-email">Email for your confirmation</label>
+          <input class="input" id="withdraw-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="withdraw-email-error">
+          <p class="field-error" id="withdraw-email-error" data-error="email"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="withdraw-order">Order number</label>
+          <input class="input" id="withdraw-order" name="order" type="text" placeholder="#1001" maxlength="20" required aria-describedby="withdraw-order-error">
+          <p class="field-error" id="withdraw-order-error" data-error="order"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="withdraw-items">Items you’re returning <span class="muted">(leave blank for the whole order)</span></label>
+          <input class="input" id="withdraw-items" name="items" type="text" maxlength="200">
+        </div>
+        <button type="submit" class="button">Continue</button>
+      </form>
+
+      <section class="contact-form" data-withdraw-review hidden>
+        <h2 tabindex="-1">Check your details, then confirm.</h2>
+        <p>I want to withdraw from my contract for this order.</p>
+        <dl class="withdraw-summary" data-withdraw-summary></dl>
+        <p class="field-error" data-withdraw-problem></p>
+        <button type="button" class="button" data-withdraw-confirm>Confirm withdrawal</button>
+        <button type="button" class="text-button" data-withdraw-edit>Change details</button>
+      </section>
+
+      <section class="contact-form" data-withdraw-done hidden>
+        <h2 tabindex="-1">We’ve got it.</h2>
+        <p>A confirmation is on its way to <span data-withdraw-sent-to></span>. We’ll email you the return address next.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-site-footer></footer>
+
+    <script type="module" src="/src/withdraw.ts"></script>
+  </body>
+</html>

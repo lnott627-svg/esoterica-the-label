@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { subscriptionBody, toAustralianE164 } from '../src/klaviyo.ts';
+import { subscribe, subscriptionBody, toAustralianE164 } from '../src/klaviyo.ts';
 
 const base = { email: 'a@example.com', publicKey: 'k', listId: 'L', source: 'pop-up' };
 
@@ -26,4 +26,19 @@ test('australian mobiles are normalised and anything else is refused', () => {
     assert.equal(toAustralianE164(n), '+61412345678');
   }
   for (const n of ['07 3000 0000', '12345', '+44 7700 900000']) assert.equal(toAustralianE164(n), null);
+});
+
+test('the email is still saved when Klaviyo refuses the mobile', async (t) => {
+  const bodies: any[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: unknown, init: RequestInit) => {
+    const attributes = JSON.parse(String(init.body)).data.attributes.profile.data.attributes;
+    bodies.push(attributes);
+    return new Response(null, { status: attributes.phone_number ? 400 : 202 });
+  });
+  t.mock.method(console, 'warn', () => {});
+  await subscribe({ ...base, phone: '+61412345678' });
+  assert.equal(bodies.length, 2);
+  assert.equal(bodies[1].email, 'a@example.com');
+  assert.equal(bodies[1].subscriptions.sms, undefined);
+  assert.equal(bodies[1].properties['Mobile for texts'], '+61412345678');
 });

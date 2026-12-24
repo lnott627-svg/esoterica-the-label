@@ -24,14 +24,16 @@ export interface SignupInput {
   source: string;
 }
 
-export function subscriptionBody(input: SignupInput, now = new Date()) {
+export function subscriptionBody(input: SignupInput, now = new Date(), withSms = true) {
   const subscriptions: Record<string, { marketing: { consent: 'SUBSCRIBED' } }> = {
     email: { marketing: { consent: 'SUBSCRIBED' } },
   };
   const attributes: Record<string, unknown> = { email: input.email, subscriptions };
   if (input.phone) {
-    attributes.phone_number = input.phone;
-    subscriptions.sms = { marketing: { consent: 'SUBSCRIBED' } };
+    if (withSms) {
+      attributes.phone_number = input.phone;
+      subscriptions.sms = { marketing: { consent: 'SUBSCRIBED' } };
+    }
     // Klaviyo drops phone numbers until a texting number is set up in the account.
     // Keeping a copy on the profile means those numbers aren't lost.
     attributes.properties = {
@@ -52,8 +54,21 @@ export function subscriptionBody(input: SignupInput, now = new Date()) {
 }
 
 export async function subscribe(input: SignupInput): Promise<void> {
-  const response = await fetch(
-    `https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(input.publicKey)}`,
+  const now = new Date();
+  let response = await post(input.publicKey, subscriptionBody(input, now));
+  if (input.phone && response.status >= 400 && response.status < 500 && response.status !== 429) {
+    // Klaviyo can turn down the whole sign-up when it can't take texts for a number, for
+    // example before SMS is set up for Australia. Save the email, and keep the mobile as a note.
+    console.warn('[esoterica] Klaviyo did not accept the mobile number, saving the email with a note', response.status);
+    response = await post(input.publicKey, subscriptionBody(input, now, false));
+  }
+  // Klaviyo answers 202 Accepted with an empty body when the sign-up is queued.
+  if (!response.ok) throw new Error(`Klaviyo responded ${response.status}: ${await response.text()}`);
+}
+
+function post(publicKey: string, body: unknown): Promise<Response> {
+  return fetch(
+    `https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(publicKey)}`,
     {
       method: 'POST',
       headers: {
@@ -61,11 +76,9 @@ export async function subscribe(input: SignupInput): Promise<void> {
         'content-type': 'application/vnd.api+json',
         accept: 'application/vnd.api+json',
       },
-      body: JSON.stringify(subscriptionBody(input)),
+      body: JSON.stringify(body),
     },
   );
-  // Klaviyo answers 202 Accepted with an empty body when the sign-up is queued.
-  if (!response.ok) throw new Error(`Klaviyo responded ${response.status}: ${await response.text()}`);
 }
 
 export function isEmail(value: string): boolean {

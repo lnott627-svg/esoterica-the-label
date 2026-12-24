@@ -186,8 +186,8 @@ export const site = {
    * Until both are filled in, the form explains that sign-up isn't open yet and saves nothing.
    */
   signup: {
-    klaviyoPublicKey: 'WpGQPL' as string | null,
-    klaviyoListId: 'RZSwhv' as string | null,
+    klaviyoPublicKey: 'TcwF92' as string | null,
+    klaviyoListId: 'UMN3K9' as string | null,
     /** Shown in Klaviyo as where each person signed up. */
     source: 'esoterica website sign-up page',
     /** The pop-up shown once per visit, until someone joins. Set enabled to false to turn it off. */
@@ -221,7 +221,8 @@ export const site = {
       'You’ll get a tracking link by email as soon as your order is posted. Questions? Email hello@esotericathelabel.com.au',
     ].join('\n\n') as string | null,
     returns: [
-      'Please choose carefully. We don’t offer refunds or exchanges if you change your mind, including if you order the wrong size. Check the fit notes or email us before ordering, and we’ll help you find your fit. The side lacing adjusts, so each size has some give.',
+      'Please choose carefully. Outside the UK and EU, we don’t offer refunds or exchanges if you change your mind, including if you order the wrong size. Check the fit notes or email us before ordering, and we’ll help you find your fit. The side lacing adjusts, so each size has some give.',
+      'UK and EU orders: you can change your mind within 14 days of your order arriving, for any reason. Use the “Withdraw from contract here” form at the bottom of our website, or email hello@esotericathelabel.com.au. Then send your piece back unworn (trying it on is fine) within 14 days of telling us. We’ll refund the item and your original standard shipping within 14 days of getting it back, or of you showing us proof of postage. You pay for return postage. If something is faulty, your usual legal rights still apply.',
       'Your rights under the Australian Consumer Law: our products come with guarantees that can’t be excluded under the Australian Consumer Law. If your item is faulty, isn’t as described, or has a major problem, you’re entitled to a refund or replacement. For a minor problem, we’ll repair or replace it within a reasonable time.',
       'Each piece is handmade, so small variations in lacing and finish are part of the design.',
       'To make a claim, email hello@esotericathelabel.com.au with your order number and photos of the problem. If your item is faulty, we’ll cover the return postage.',
