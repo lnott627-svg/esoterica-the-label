@@ -1,3 +1,4 @@
+import { initPopup } from './popup.ts';
 import { announce, initSite, openCart } from './site.ts';
 import * as cart from './cart.ts';
 import { products, site, type Colour, type Product } from './store.config.ts';
@@ -6,6 +7,7 @@ import { photoToCome, picture } from './images.ts';
 import { findVariant, loadVariants, sizeLabel } from './shopify.ts';
 
 initSite();
+initPopup();
 
 const params = new URLSearchParams(location.search);
 const product: Product = products.find((p) => p.id === params.get('id')) ?? products[0];

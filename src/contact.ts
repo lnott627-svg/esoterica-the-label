@@ -1,7 +1,9 @@
+import { initPopup } from './popup.ts';
 import { announce, initSite } from './site.ts';
 import { site } from './store.config.ts';
 
 initSite();
+initPopup();
 
 const to = site.links.contactEmail;
 const direct = document.querySelector<HTMLAnchorElement>('[data-contact-email]')!;

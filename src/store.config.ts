@@ -190,6 +190,17 @@ export const site = {
     klaviyoListId: 'RZSwhv' as string | null,
     /** Shown in Klaviyo as where each person signed up. */
     source: 'esoterica website sign-up page',
+    /** The pop-up shown once per visit, until someone joins. Set enabled to false to turn it off. */
+    popup: {
+      enabled: true,
+      delaySeconds: 2,
+      source: 'esoterica website pop-up',
+      title: 'feeling a little lost?',
+      text: 'good. that’s how you find things. leave your details and you’ll be first to hear where esoterica goes next, and what comes back with it.',
+      button: 'come with me',
+      doneTitle: 'you’re in.',
+      doneText: 'talk soon.',
+    },
   },
   /**
    * Shopify handles checkout, payment and orders. The Storefront access token is the

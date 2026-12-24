@@ -1,21 +1,8 @@
 import './signup.css';
+import { isEmail, rememberJoined, subscribe, toAustralianE164 } from './klaviyo.ts';
 import { site } from './store.config.ts';
 
-/*
- * Sign-up page. Sends each sign-up straight from the browser to Klaviyo's
- * client "subscriptions" endpoint, which is built to be called from public web
- * pages with the account's public key (never a private key).
- * Docs: https://developers.klaviyo.com/en/reference/create_client_subscription
- */
-
-const KLAVIYO_REVISION = '2026-10-15';
-
-declare global {
-  interface Window {
-    /** Meta pixel, once it is installed. */
-    fbq?: (...args: unknown[]) => void;
-  }
-}
+/* Sign-up page. The Klaviyo connection lives in klaviyo.ts. */
 
 const form = document.querySelector<HTMLFormElement>('[data-signup-form]')!;
 const errorBox = document.querySelector<HTMLElement>('[data-signup-error]')!;
@@ -39,7 +26,7 @@ form.addEventListener('submit', async (event) => {
   clearError();
 
   const email = emailInput.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isEmail(email)) {
     return showError('Please enter your email address.', emailInput);
   }
   if (!emailConsent.checked) {
@@ -67,6 +54,7 @@ form.addEventListener('submit', async (event) => {
   submit.textContent = 'one moment…';
   try {
     await subscribe({ email, phone, publicKey: klaviyoPublicKey, listId: klaviyoListId, source });
+    rememberJoined();
     window.fbq?.('track', 'Lead');
     body.hidden = true;
     done.hidden = false;
@@ -79,59 +67,6 @@ form.addEventListener('submit', async (event) => {
     submit.textContent = 'enter';
   }
 });
-
-async function subscribe(input: {
-  email: string;
-  phone: string | null;
-  publicKey: string;
-  listId: string;
-  source: string;
-}): Promise<void> {
-  const subscriptions: Record<string, { marketing: { consent: 'SUBSCRIBED' } }> = {
-    email: { marketing: { consent: 'SUBSCRIBED' } },
-  };
-  const attributes: Record<string, unknown> = { email: input.email, subscriptions };
-  if (input.phone) {
-    attributes.phone_number = input.phone;
-    subscriptions.sms = { marketing: { consent: 'SUBSCRIBED' } };
-  }
-
-  const response = await fetch(
-    `https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(input.publicKey)}`,
-    {
-      method: 'POST',
-      headers: {
-        revision: KLAVIYO_REVISION,
-        'content-type': 'application/vnd.api+json',
-        accept: 'application/vnd.api+json',
-      },
-      body: JSON.stringify({
-        data: {
-          type: 'subscription',
-          attributes: {
-            custom_source: input.source,
-            profile: { data: { type: 'profile', attributes } },
-          },
-          relationships: { list: { data: { type: 'list', id: input.listId } } },
-        },
-      }),
-    },
-  );
-  // Klaviyo answers 202 Accepted with an empty body when the sign-up is queued.
-  if (!response.ok) throw new Error(`Klaviyo responded ${response.status}: ${await response.text()}`);
-}
-
-/** Accepts 04xx xxx xxx, 4xx xxx xxx, 614xx… or +614xx… and returns +614xxxxxxxx. */
-export function toAustralianE164(raw: string): string | null {
-  const digits = raw.replace(/[\s\-().]/g, '');
-  let national: string;
-  if (/^\+61\d{9}$/.test(digits)) national = digits.slice(3);
-  else if (/^61\d{9}$/.test(digits)) national = digits.slice(2);
-  else if (/^0\d{9}$/.test(digits)) national = digits.slice(1);
-  else if (/^4\d{8}$/.test(digits)) national = digits;
-  else return null;
-  return national.startsWith('4') ? `+61${national}` : null;
-}
 
 function showError(message: string, field?: HTMLInputElement) {
   errorBox.textContent = message;
