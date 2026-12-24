@@ -5,6 +5,7 @@ import { join, normalize, sep } from 'node:path';
 import { OrderError } from '../src/domain.ts';
 import { get, type ShopDb } from './db.ts';
 import type { Shop } from './shop.ts';
+import { withdraw, type SendMail } from './withdraw.ts';
 
 const COOKIE = 'esoterica_admin';
 const JSON_LIMIT = 64 * 1024;
@@ -18,6 +19,7 @@ export type AppDeps = {
   db: ShopDb;
   adminPassword: string;
   next: Next;
+  sendMail?: SendMail | null;
   now?: () => Date;
 };
 
@@ -72,6 +74,10 @@ async function route(
 
   if (req.method === 'POST') assertSameOrigin(req);
 
+  if (path === '/api/withdraw' && req.method === 'POST') {
+    sendJson(res, 200, await withdraw(await readJson(req), deps.sendMail ?? null, now()));
+    return;
+  }
   if (path === '/api/quote' && req.method === 'POST') {
     const body = await readJson(req);
     sendJson(res, 200, deps.shop.quote(body.lines));

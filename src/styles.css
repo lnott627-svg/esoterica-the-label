@@ -1012,6 +1012,33 @@ dialog::backdrop {
   }
 }
 
+/* ---------- Withdrawal form ---------- */
+
+.footer__withdraw {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.withdraw-summary {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.withdraw-summary div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+}
+.withdraw-summary dt {
+  color: var(--muted);
+}
+.withdraw-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-withdraw-problem] a {
+  text-decoration: underline;
+}
+
 /* ---------- Checkout and orders ---------- */
 
 .checkout,

@@ -247,6 +247,7 @@ function footerHtml(): string {
         <li><a href="policies.html#shipping">Shipping</a></li>
         <li><a href="policies.html#returns">Returns</a></li>
         <li><a href="signup.html">Join the list</a></li>
+        <li><a class="footer__withdraw" href="withdraw.html">Withdraw from contract here (UK and EU orders)</a></li>
       </ul>
     </nav>
     <p class="footer__legal">© ${new Date().getFullYear()} ${escapeHtml(site.name)}</p>`;
